@@ -1,11 +1,11 @@
-"""Read a hand over a macOS SLCAN serial interface using the installed Realbot SDK."""
+"""Read a hand over SLCAN or a classic MacCAN/PCAN channel on macOS."""
 
 import argparse
 import json
 import sys
 
 
-def probe(model, side, port, classic_o30):
+def probe(model, side, port, classic_o30, backend):
     from realhand import L6, L20, O6, O30
 
     if model == "O30":
@@ -13,7 +13,7 @@ def probe(model, side, port, classic_o30):
             from linkerbot_hand import DeviceConfig, TransportKind
             from linkerbot_transport.can import CANTransport
 
-            transport = CANTransport(port, "slcan", bitrate=1_000_000)
+            transport = CANTransport(port, backend, bitrate=1_000_000)
             config = DeviceConfig(hop_transport=TransportKind.CAN)
         else:
             from linkerbot_transport.canfd import PythonCANFDTransport
@@ -35,7 +35,7 @@ def probe(model, side, port, classic_o30):
             }
 
     models = {"L6": L6, "O6": O6, "L20": L20}
-    with models[model](side=side, interface_type="slcan", interface_name=port) as hand:
+    with models[model](side=side, interface_type=backend, interface_name=port) as hand:
         hand.stop_polling()
         sample = hand.angle.get_blocking(timeout_ms=2000)
         values = sample.angles.to_list()
@@ -58,14 +58,25 @@ def probe(model, side, port, classic_o30):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
-    actions.add_parser("ports", help="list serial ports without opening them")
+    ports = actions.add_parser(
+        "ports", help="list available channels without opening them"
+    )
+    ports.add_argument("--backend", choices=["slcan", "pcan"], default="slcan")
     read = actions.add_parser(
         "read", help="query current angles and device information"
     )
     read.add_argument("--model", choices=["L6", "O6", "L20", "O30"], required=True)
     read.add_argument("--side", choices=["left", "right"], required=True)
     read.add_argument(
-        "--port", required=True, help="serial device, e.g. /dev/cu.usbmodem…"
+        "--backend",
+        choices=["slcan", "pcan"],
+        default="slcan",
+        help="serial SLCAN or a classic PCAN-USB channel via MacCAN",
+    )
+    read.add_argument(
+        "--port",
+        required=True,
+        help="SLCAN serial device or PCAN channel such as PCAN_USBBUS1",
     )
     read.add_argument(
         "--classic-o30",
@@ -74,7 +85,17 @@ def main():
     )
     args = parser.parse_args()
     try:
-        if args.action == "ports":
+        if args.action == "ports" and args.backend == "pcan":
+            import can
+            from can.interfaces.pcan.basic import PCANBasic
+
+            # python-can returns an empty discovery result when the library is missing.
+            PCANBasic()
+            result = [
+                {"channel": item["channel"], "supports_fd": item.get("supports_fd")}
+                for item in can.detect_available_configs(interfaces="pcan")
+            ]
+        elif args.action == "ports":
             from serial.tools.list_ports import comports
 
             result = [
@@ -88,7 +109,13 @@ def main():
         else:
             if args.classic_o30 and args.model != "O30":
                 parser.error("--classic-o30 applies to O30 only")
-            result = probe(args.model, args.side, args.port, args.classic_o30)
+            if args.backend == "pcan" and args.model == "O30" and not args.classic_o30:
+                parser.error(
+                    "the classic PCAN-USB profile requires the O30 to be in classic CAN mode; then use --classic-o30"
+                )
+            result = probe(
+                args.model, args.side, args.port, args.classic_o30, args.backend
+            )
     except Exception as error:
         print(f"{type(error).__name__}: {error}", file=sys.stderr)
         return 1
