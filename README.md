@@ -5,7 +5,7 @@ Pure Python SDK with GUI for Realhand dexterous hands and robotic arms.
 > **Note:** This project is under active development. APIs may change between versions.
 
 ## 🚀 Get Started
-This Python SDK supports RealHand dexterous hands O6, L6, L20, L20 Lite, L25, and L30, plus the A7, A7 Lite, and P7 robotic arms.
+This Python SDK supports RealHand dexterous hands O6, L6, L20, L20 Lite, L25, L30, and O30, plus the A7, A7 Lite, and P7 robotic arms.
 
 We provide detailed tutorial.
 🧪 [Quick start tutorial](https://realhand-robotics.github.io/realbot-python-sdk-document/)
@@ -21,6 +21,26 @@ python3 -m pip install git+https://github.com/RealHand-Robotics/realbot-python-s
 uv add "realhand @ git+https://github.com/RealHand-Robotics/realbot-python-sdk.git"
 
 ```
+
+### O30 Python interface
+
+From this checkout, install the optional O30 driver with Python 3.10 or newer:
+
+```bash
+python -m pip install '.[o30]'
+```
+
+On Linux, select the actual side and a configured SocketCAN FD interface. This example opens the hand, reads the verified identity and the 20 current joint positions, then closes the connection.
+
+```python
+from realhand import O30
+
+with O30(side="right", interface_name="can0") as hand:
+    print(hand.get_device_info().serial_number)
+    print(dict(zip(hand.joint_names(), hand.get_angles().raw)))
+```
+
+The O30 integration uses pinned Linkerbot hand and transport drivers. See the [O30 integration guide (中文)](docs/o30.md) for angle units, additional backends, telemetry, and offline tests.
 
 ### Optional desktop GUI
 

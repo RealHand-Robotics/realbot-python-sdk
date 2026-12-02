@@ -6,6 +6,8 @@ Realhand 灵巧手纯 Python SDK。
 
 ## 安装
 
+O30 用户请从此工作副本运行 `python -m pip install '.[o30]'`。连接、20 关节读写和离线测试见 [O30 接入说明](docs/o30.md)。
+
 
 
 从 Git 仓库安装：

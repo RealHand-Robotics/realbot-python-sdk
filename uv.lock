@@ -702,6 +702,40 @@ wheels = [
 ]
 
 [[package]]
+name = "linkerbot-hand"
+version = "2.0.0"
+source = { url = "https://github.com/linker-bot/linkerbot-hand-python-sdk/archive/3efe007ce84952176b3c3f6a6a3f997c09337a14.tar.gz" }
+dependencies = [
+    { name = "linkerbot-transport", extra = ["can", "canfd"] },
+]
+sdist = { hash = "sha256:21700e542e972dc26f901ded74091acad767eb9f769fb19df42d119e1e52994b" }
+
+[package.metadata]
+requires-dist = [{ name = "linkerbot-transport", extras = ["can", "canfd"] }]
+
+[[package]]
+name = "linkerbot-transport"
+version = "0.0.0"
+source = { url = "https://github.com/linker-bot/linkerbot-transport/archive/31115964596017a259be39b8799b3609ae9512da.tar.gz" }
+sdist = { hash = "sha256:7951a6e4bcd82fdf5128bfc72344debaba33794f8e5f520a6a7a20be74918694" }
+
+[package.optional-dependencies]
+can = [
+    { name = "python-can" },
+]
+canfd = [
+    { name = "python-can", extra = ["serial"] },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "python-can", marker = "extra == 'can'", specifier = ">=4.6.1,<5.0" },
+    { name = "python-can", extras = ["serial"], marker = "extra == 'all'", specifier = ">=4.6.1,<5.0" },
+    { name = "python-can", extras = ["serial"], marker = "extra == 'canfd'", specifier = ">=4.6.1,<5.0" },
+]
+provides-extras = ["can", "canfd", "all"]
+
+[[package]]
 name = "matplotlib"
 version = "3.10.8"
 source = { registry = "https://pypi.org/simple" }
@@ -1283,6 +1317,15 @@ wheels = [
 ]
 
 [[package]]
+name = "pyserial"
+version = "3.5"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1e/7d/ae3f0a63f41e4d2f6cb66a5b57197850f919f59e558159a4dd3a818f5082/pyserial-3.5.tar.gz", hash = "sha256:3c77e014170dfffbd816e6ffc205e9842efb10be9f58ec16d3e8675b4925cddb", size = 159125, upload-time = "2020-11-23T03:59:15.045Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/07/bc/587a445451b253b285629263eb51c2d8e9bcea4fc97826266d186f96f558/pyserial-3.5-py2.py3-none-any.whl", hash = "sha256:c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0", size = 90585, upload-time = "2020-11-23T03:59:13.41Z" },
+]
+
+[[package]]
 name = "pytest"
 version = "9.0.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1326,6 +1369,11 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/58/34/e4ac153acdbcfba7f48bc73d6586a74c91cc919fcc2e29acbf81be329d1f/python_can-4.6.1-py3-none-any.whl", hash = "sha256:17f95255868a95108dcfcb90565a684dad32d5a3ebb35afd14f739e18c84ff6c", size = 276996, upload-time = "2025-08-12T07:44:56.55Z" },
 ]
 
+[package.optional-dependencies]
+serial = [
+    { name = "pyserial" },
+]
+
 [[package]]
 name = "python-dateutil"
 version = "2.9.0.post0"
@@ -1358,6 +1406,10 @@ gui = [
 kinetix = [
     { name = "pin" },
 ]
+o30 = [
+    { name = "linkerbot-hand" },
+    { name = "linkerbot-transport" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -1373,6 +1425,8 @@ test = [
 
 [package.metadata]
 requires-dist = [
+    { name = "linkerbot-hand", marker = "extra == 'o30'", url = "https://github.com/linker-bot/linkerbot-hand-python-sdk/archive/3efe007ce84952176b3c3f6a6a3f997c09337a14.tar.gz" },
+    { name = "linkerbot-transport", marker = "extra == 'o30'", url = "https://github.com/linker-bot/linkerbot-transport/archive/31115964596017a259be39b8799b3609ae9512da.tar.gz" },
     { name = "numpy", specifier = ">=2.2.6" },
     { name = "pin", marker = "extra == 'kinetix'", specifier = ">=3.9.0" },
     { name = "pydantic", specifier = ">=2.12.5" },
@@ -1380,7 +1434,7 @@ requires-dist = [
     { name = "python-can", specifier = ">=4.6.1" },
     { name = "scipy", specifier = ">=1.15.3" },
 ]
-provides-extras = ["kinetix", "gui"]
+provides-extras = ["kinetix", "gui", "o30"]
 
 [package.metadata.requires-dev]
 dev = [
