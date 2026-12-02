@@ -1,15 +1,20 @@
-"""Read a hand over SLCAN or a classic MacCAN/PCAN channel on macOS."""
+"""Read a hand over SLCAN, classic MacCAN/PCAN, or a gs_usb CAN FD adapter."""
 
 import argparse
 import json
 import sys
 
 
-def probe(model, side, port, classic_o30, backend):
+def probe(model, side, port, classic_o30, backend, libusb_path=None):
     from realhand import L6, L20, O6, O30
 
     if model == "O30":
-        if classic_o30:
+        if backend == "gsusb":
+            from realhand.hand.o30.macos import macos_canfd_transport
+
+            transport = macos_canfd_transport(serial=port, libusb_path=libusb_path)
+            config = None
+        elif classic_o30:
             from linkerbot_hand import DeviceConfig, TransportKind
             from linkerbot_transport.can import CANTransport
 
@@ -69,15 +74,16 @@ def main():
     read.add_argument("--side", choices=["left", "right"], required=True)
     read.add_argument(
         "--backend",
-        choices=["slcan", "pcan"],
+        choices=["slcan", "pcan", "gsusb"],
         default="slcan",
-        help="serial SLCAN or a classic PCAN-USB channel via MacCAN",
+        help="SLCAN, classic PCAN via MacCAN, or the O30 gs_usb CAN FD adapter",
     )
     read.add_argument(
         "--port",
         required=True,
-        help="SLCAN serial device or PCAN channel such as PCAN_USBBUS1",
+        help="SLCAN device, PCAN channel, or the USB adapter serial for gsusb",
     )
+    read.add_argument("--libusb-path", help="optional libusb dylib path for gsusb")
     read.add_argument(
         "--classic-o30",
         action="store_true",
@@ -107,6 +113,10 @@ def main():
                 for item in sorted(comports())
             ]
         else:
+            if args.backend == "gsusb" and (args.model != "O30" or args.classic_o30):
+                parser.error("the gsusb profile requires an O30 configured for CAN FD")
+            if args.libusb_path and args.backend != "gsusb":
+                parser.error("--libusb-path applies to the gsusb backend only")
             if args.classic_o30 and args.model != "O30":
                 parser.error("--classic-o30 applies to O30 only")
             if args.backend == "pcan" and args.model == "O30" and not args.classic_o30:
@@ -114,7 +124,12 @@ def main():
                     "the classic PCAN-USB profile requires the O30 to be in classic CAN mode; then use --classic-o30"
                 )
             result = probe(
-                args.model, args.side, args.port, args.classic_o30, args.backend
+                args.model,
+                args.side,
+                args.port,
+                args.classic_o30,
+                args.backend,
+                args.libusb_path,
             )
     except Exception as error:
         print(f"{type(error).__name__}: {error}", file=sys.stderr)

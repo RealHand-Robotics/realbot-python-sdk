@@ -22,6 +22,10 @@ uv add "realhand @ git+https://github.com/RealHand-Robotics/realbot-python-sdk.g
 
 ```
 
+### macOS
+
+L6, O6 and L20 have been tested on a Mac with an XCAN-USB adapter and MacCAN. The O30 uses a Com Equipment CANFD Analyser and the `macos-canfd` extra. For driver setup, adapter selection and read-only examples, see the [macOS guide (中文)](docs/macos.md).
+
 ### O30 Python interface
 
 From this checkout, install the optional O30 driver with Python 3.10 or newer:

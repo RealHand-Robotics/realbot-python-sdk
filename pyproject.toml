@@ -30,6 +30,7 @@ dependencies = [
 [project.optional-dependencies]
 kinetix = ["pin>=3.9.0"]
 gui = ["PyQt5>=5.15.0"]
+macos-canfd = ["realhand[o30]", "gsusb-canfd==0.1.3"]
 o30 = [
   "linkerbot-hand @ https://github.com/linker-bot/linkerbot-hand-python-sdk/archive/3efe007ce84952176b3c3f6a6a3f997c09337a14.tar.gz",
   "linkerbot-transport @ https://github.com/linker-bot/linkerbot-transport/archive/31115964596017a259be39b8799b3609ae9512da.tar.gz",
