@@ -5,7 +5,7 @@ Pure Python SDK with GUI for Realhand dexterous hands and robotic arms.
 > **Note:** This project is under active development. APIs may change between versions.
 
 ## 🚀 Get Started
-This Python SDK supports RealHand dexterous hands O6, L6, L20, L20 Lite, L25, and L30, plus the A7, A7 Lite, and P7 robotic arms.
+This Python SDK supports RealHand dexterous hands O6, L6, L20, L20 Lite, L25, L30, and O30, plus the A7, A7 Lite, and P7 robotic arms.
 
 We provide detailed tutorial.
 🧪 [Quick start tutorial](https://realhand-robotics.github.io/realbot-python-sdk-document/)
@@ -21,6 +21,28 @@ python3 -m pip install git+https://github.com/RealHand-Robotics/realbot-python-s
 uv add "realhand @ git+https://github.com/RealHand-Robotics/realbot-python-sdk.git"
 
 ```
+
+### O30
+
+```bash
+python3 -m pip install "realhand[o30] @ git+https://github.com/RealHand-Robotics/realbot-python-sdk.git"
+```
+
+```python
+from realhand import O30
+
+with O30(side="right", interface_name="can0") as hand:
+    print(hand.device.get_device_info(timeout=1.0).to_dict())
+    print(dict(zip(hand.joint_names, hand.device.get_angles(timeout=1.0).raw)))
+```
+
+O30 opens a CAN FD connection by default. For a device already configured for
+classic CAN, pass `can_fd=False` with SocketCAN. For a vendor CAN FD analyser,
+set `interface_type="libcanbus"` and `interface_name="0"` and install the
+matching vendor library separately. See the [O30 guide][o30-guide] for joint
+order, command handling and supported firmware operations.
+
+[o30-guide]: https://realhand-robotics.github.io/realbot-python-sdk-document/reference/o30/index.html
 
 ### Optional desktop GUI
 

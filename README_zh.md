@@ -50,3 +50,11 @@ with L6(side="left", interface_name="can0") as hand:
 ```
 
 更多用法请参阅[完整文档](https://docs.linkerhub.work/sdk/zh-cn/)。
+
+## RealHand O30
+
+```bash
+python3 -m pip install "realhand[o30] @ git+https://github.com/RealHand-Robotics/realbot-python-sdk.git"
+```
+
+使用 `from realhand import O30`。连接方式、20 关节顺序与控制接口见 [O30 文档](https://realhand-robotics.github.io/realbot-python-sdk-document/reference/o30/index.html)。

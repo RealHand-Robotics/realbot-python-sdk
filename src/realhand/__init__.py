@@ -8,7 +8,7 @@ from .exceptions import (
     TimeoutError,
     ValidationError,
 )
-from .hand import L6, L20, L25, L30, O6, L20lite
+from .hand import L6, L20, L25, L30, O6, O30, L20lite
 
 __all__ = [
     "RealhandError",
@@ -20,6 +20,7 @@ __all__ = [
     "L20",
     "L20lite",
     "O6",
+    "O30",
     "L25",
     "L30",
     "A7lite",

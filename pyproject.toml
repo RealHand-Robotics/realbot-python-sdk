@@ -30,6 +30,7 @@ dependencies = [
 [project.optional-dependencies]
 kinetix = ["pin>=3.9.0"]
 gui = ["PyQt5>=5.15.0"]
+o30 = ["linkerbot-hand==1.1.0", "linkerbot-transport==1.0.1"]
 
 [project.scripts]
 realhand-control-gui = "realhand.control_gui:main"
