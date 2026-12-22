@@ -3,7 +3,7 @@
  * @file rbot_api.py
  * @brief Python绑定C库
  * @date 2026.1.20
- * @copyright 灵心巧手科技有限公司
+ * @copyright Realhand Inc.
  *
 """
 import ctypes

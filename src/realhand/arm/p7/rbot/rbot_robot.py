@@ -3,7 +3,7 @@
  * @file rbot_robot.py
  * @brief RBot机器人控制Python高级接口类
  * @date 2026.1.20
- * @copyright 灵心巧手科技有限公司
+ * @copyright Realhand Inc.
  * 
  * @details 提供高级Python接口封装，简化机器人控制操作，包含状态管理、
  *          运动控制、坐标系管理、手控制等功能。
