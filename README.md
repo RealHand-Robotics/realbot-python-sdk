@@ -25,7 +25,7 @@ uv add "realhand @ git+https://github.com/RealHand-Robotics/realbot-python-sdk.g
 ### O30
 
 ```bash
-python3 -m pip install "realhand[o30] @ git+https://github.com/RealHand-Robotics/realbot-python-sdk.git"
+python3 -m pip install --upgrade "realhand @ git+https://github.com/RealHand-Robotics/realbot-python-sdk.git"
 ```
 
 ```python

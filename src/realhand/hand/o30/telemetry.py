@@ -5,21 +5,20 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from linkerbot_hand.api._readings import JointFaultStatus
-from linkerbot_hand.api.enums import DataOrigin
-from linkerbot_hand.api.errors import UnsupportedOperationError
-from linkerbot_hand.capabilities.types import DeviceCapabilities, TelemetrySemantic
-from linkerbot_hand.protocols.base import (
+from ._runtime.api._readings import JointFaultStatus
+from ._runtime.api.enums import DataOrigin
+from ._runtime.api.errors import UnsupportedOperationError
+from ._runtime.capabilities.types import DeviceCapabilities, TelemetrySemantic
+from ._runtime.protocols.base import (
     ProtocolTransaction,
     ResponseProgress,
     SamplePayload,
 )
-from linkerbot_hand.protocols.hop.framing import HOPAddressing, build_read_message
-from linkerbot_hand.protocols.hop.response import (
+from ._runtime.protocols.hop.framing import HOPAddressing, build_read_message
+from ._runtime.protocols.hop.response import (
     HOPRangeAssembler,
     serialize_classic_read,
 )
-
 from .codec import (
     MI_CURRENT,
     MI_FAULT,

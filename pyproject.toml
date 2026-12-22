@@ -1,9 +1,10 @@
 [project]
 name = "realhand"
-version = "0.5.3"
+version = "0.5.4"
 description = "Realhand Python SDK"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE", "src/realhand/hand/o30/LICENSE.*"]
 authors = [{ name = "Sherwin Dengxiong", email = "sherwin@realhand.com" }]
 requires-python = ">=3.10"
 keywords = ["robotics", "dexterous hand", "robotic arm", "CAN bus", "realhand"]
@@ -11,7 +12,6 @@ classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
-  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
@@ -30,7 +30,7 @@ dependencies = [
 [project.optional-dependencies]
 kinetix = ["pin>=3.9.0"]
 gui = ["PyQt5>=5.15.0"]
-o30 = ["linkerbot-hand==1.1.0", "linkerbot-transport==1.0.1"]
+o30 = []
 
 [project.scripts]
 realhand-control-gui = "realhand.control_gui:main"
@@ -52,12 +52,6 @@ test = ["pytest>=9.0.2", "pytest-timeout>=2.4.0"]
 
 [tool.uv.build-backend]
 module-name = "realhand"
-
-[[tool.uv.index]]
-name = "gitea-real-hand"
-url = "https://gitea.linkerhub.work/api/packages/real-hand/pypi/simple/"
-publish-url = "https://gitea.linkerhub.work/api/packages/real-hand/pypi"
-explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

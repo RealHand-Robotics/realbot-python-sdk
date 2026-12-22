@@ -2,18 +2,24 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-from realhand.exceptions import StateError, ValidationError
+from realhand.exceptions import ValidationError
 
-if TYPE_CHECKING:
-    from linkerbot_hand import HandDevice
+from ._runtime._transport.can import CANTransport
+from ._runtime._transport.canfd import (
+    CANFDConfigOptions,
+    CANFDTransport,
+    SocketCANFDTransport,
+)
+from ._runtime.api import DeviceConfig, HandDevice, HandSide, TransportKind
+from .transactions import O30ProtocolBackend
 
 
 class O30:
     """An O30 connection. ``open()`` verifies identity before admitting commands.
 
-    The ``device`` property exposes upstream HOP reads, commands, polling and
+    The ``device`` property exposes HOP reads, commands, polling and
     snapshots. Methods use seconds and commands return observable handles.
     """
 
@@ -44,23 +50,6 @@ class O30:
             )
         if interface_type == "libcanbus" and not can_fd:
             raise ValidationError("Use SocketCAN for classic CAN with O30")
-        try:
-            from linkerbot_hand import DeviceConfig, HandDevice, HandSide, TransportKind
-            from linkerbot_transport.can import CANTransport
-            from linkerbot_transport.canfd import (
-                CANFDConfigOptions,
-                CANFDTransport,
-                SocketCANFDTransport,
-            )
-        except ModuleNotFoundError as error:
-            if error.name not in {"linkerbot_hand", "linkerbot_transport"}:
-                raise
-            raise StateError(
-                "Install the RealHand Python SDK with the 'o30' extra"
-            ) from error
-
-        from .transactions import O30ProtocolBackend
-
         if transport is None:
             if interface_type == "libcanbus":
                 try:

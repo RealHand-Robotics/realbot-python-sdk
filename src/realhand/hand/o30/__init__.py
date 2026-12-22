@@ -1,5 +1,6 @@
-"""RealHand O30 support (install the SDK's ``o30`` extra)."""
+"""RealHand O30 device and runtime types."""
 
+from ._runtime.api import CommandStage, PollingPlan, UnsupportedOperationError
 from .device import O30
 
-__all__ = ["O30"]
+__all__ = ["O30", "CommandStage", "PollingPlan", "UnsupportedOperationError"]

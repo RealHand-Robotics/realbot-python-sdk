@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from linkerbot_hand.api._readings import JointFaultStatus, RawNumber
-from linkerbot_hand.api.errors import ProtocolError
+from ._runtime.api._readings import JointFaultStatus, RawNumber
+from ._runtime.api.errors import ProtocolError
 
 PUBLIC_JOINT_COUNT = 20
 WIRE_SLOT_COUNT = 25
@@ -154,7 +154,7 @@ def decode_fault_statuses(raw: tuple[int, ...]) -> tuple[JointFaultStatus, ...]:
         raise ProtocolError(
             f"O30 faults must contain {PUBLIC_JOINT_COUNT} unsigned bytes"
         )
-    from linkerbot_hand.protocols.hop.objects import (
+    from ._runtime.protocols.hop.objects import (
         decode_fault_statuses as decode_hop_faults,
     )
 

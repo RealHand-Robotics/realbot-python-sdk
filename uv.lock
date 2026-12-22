@@ -702,33 +702,6 @@ wheels = [
 ]
 
 [[package]]
-name = "linkerbot-hand"
-version = "1.1.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "linkerbot-transport", extra = ["all"] },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/b9/b2/937dc5b083f66db3aba144367f1ad1e6eb17f1bdfbbde2dd23fe1e3208a9/linkerbot_hand-1.1.0.tar.gz", hash = "sha256:5992e8345fc9886bf3bb6f6a647744acd576b793b9daa5d79f4ce069146e8b86", size = 236577, upload-time = "2026-12-19T14:48:44.856Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/64/d1/50c1c3f23ff26ecca2b604768b35c5f147e05139d8fd157e93c135e4cebe/linkerbot_hand-1.1.0-py3-none-any.whl", hash = "sha256:ea2654b5e2039ec77dd2e99bce962eb1961c839c0945a32666cf56db92b453c1", size = 322629, upload-time = "2026-12-19T14:48:43.682Z" },
-]
-
-[[package]]
-name = "linkerbot-transport"
-version = "1.0.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/bb/8d/74c83e91463eefee5a03d64b3411e505ab342a8150500763afaefcef4ba8/linkerbot_transport-1.0.1.tar.gz", hash = "sha256:96ea9eab12bab11dd9d914130e96e94e4dc982f1ea2bbed5743f5b670ae44b59", size = 164963, upload-time = "2026-12-15T13:44:37.915Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/81/b8/981b2a0f33ecfda7957fa7ce0b0bddff7f4496b87308910fffc7164a775d/linkerbot_transport-1.0.1-py3-none-any.whl", hash = "sha256:a69855e814f2f23cb69365e5ba405d93efea2f9514cba5e65d316ac6e2f3bd1f", size = 104668, upload-time = "2026-12-15T13:44:36.564Z" },
-]
-
-[package.optional-dependencies]
-all = [
-    { name = "pyserial" },
-    { name = "python-can", extra = ["serial"] },
-]
-
-[[package]]
 name = "matplotlib"
 version = "3.10.8"
 source = { registry = "https://pypi.org/simple" }
@@ -1310,15 +1283,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pyserial"
-version = "3.5"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/1e/7d/ae3f0a63f41e4d2f6cb66a5b57197850f919f59e558159a4dd3a818f5082/pyserial-3.5.tar.gz", hash = "sha256:3c77e014170dfffbd816e6ffc205e9842efb10be9f58ec16d3e8675b4925cddb", size = 159125, upload-time = "2020-11-23T03:59:15.045Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/07/bc/587a445451b253b285629263eb51c2d8e9bcea4fc97826266d186f96f558/pyserial-3.5-py2.py3-none-any.whl", hash = "sha256:c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0", size = 90585, upload-time = "2020-11-23T03:59:13.41Z" },
-]
-
-[[package]]
 name = "pytest"
 version = "9.0.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1362,11 +1326,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/58/34/e4ac153acdbcfba7f48bc73d6586a74c91cc919fcc2e29acbf81be329d1f/python_can-4.6.1-py3-none-any.whl", hash = "sha256:17f95255868a95108dcfcb90565a684dad32d5a3ebb35afd14f739e18c84ff6c", size = 276996, upload-time = "2025-08-12T07:44:56.55Z" },
 ]
 
-[package.optional-dependencies]
-serial = [
-    { name = "pyserial" },
-]
-
 [[package]]
 name = "python-dateutil"
 version = "2.9.0.post0"
@@ -1381,7 +1340,7 @@ wheels = [
 
 [[package]]
 name = "realhand"
-version = "0.5.3"
+version = "0.5.4"
 source = { editable = "." }
 dependencies = [
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -1399,10 +1358,6 @@ gui = [
 kinetix = [
     { name = "pin" },
 ]
-o30 = [
-    { name = "linkerbot-hand" },
-    { name = "linkerbot-transport" },
-]
 
 [package.dev-dependencies]
 dev = [
@@ -1418,8 +1373,6 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "linkerbot-hand", marker = "extra == 'o30'", specifier = "==1.1.0" },
-    { name = "linkerbot-transport", marker = "extra == 'o30'", specifier = "==1.0.1" },
     { name = "numpy", specifier = ">=2.2.6" },
     { name = "pin", marker = "extra == 'kinetix'", specifier = ">=3.9.0" },
     { name = "pydantic", specifier = ">=2.12.5" },

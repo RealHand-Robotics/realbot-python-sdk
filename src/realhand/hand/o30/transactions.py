@@ -1,21 +1,20 @@
 """O30 installed V25 objects atop the shared HOP endpoint mechanics."""
 
-from linkerbot_hand.api._readings import RawNumber
-from linkerbot_hand.api.enums import HandSide
-from linkerbot_hand.capabilities.types import (
+from ._runtime.api._readings import RawNumber
+from ._runtime.api.enums import HandSide
+from ._runtime.capabilities.types import (
     CommandSemantic,
     DeviceCapabilities,
     TelemetrySemantic,
 )
-from linkerbot_hand.protocols.base import ProtocolTransaction
-from linkerbot_hand.protocols.hop.backend import HOPBackend
-from linkerbot_hand.protocols.hop.framing import addressing_for_side
-from linkerbot_hand.protocols.hop.management import (
+from ._runtime.protocols.base import ProtocolTransaction
+from ._runtime.protocols.hop.backend import HOPBackend
+from ._runtime.protocols.hop.framing import addressing_for_side
+from ._runtime.protocols.hop.management import (
     configuration_transaction,
     configuration_write,
     save_transaction,
 )
-
 from .control import command_transaction, fault_operation_transaction
 from .telemetry import read_transaction
 

@@ -2,13 +2,11 @@
 
 import pytest
 
-pytest.importorskip("linkerbot_hand")
-
-from linkerbot_hand import HandSide, UnsupportedOperationError
-from linkerbot_hand.capabilities.registry import get_declared_capabilities
-from linkerbot_hand.capabilities.types import CommandSemantic
-
 from realhand import O30
+from realhand.hand.o30 import PollingPlan, UnsupportedOperationError
+from realhand.hand.o30._runtime.api import HandSide
+from realhand.hand.o30._runtime.capabilities.registry import get_declared_capabilities
+from realhand.hand.o30._runtime.capabilities.types import CommandSemantic
 from realhand.hand.o30.codec import JOINT_SLOT_INDICES, decode_v25, encode_v25
 from realhand.hand.o30.transactions import O30ProtocolBackend
 
@@ -18,6 +16,13 @@ def test_o30_installed_slots_are_preserved():
     encoded = encode_v25(vector)
     assert len(encoded) == 25 and decode_v25(encoded) == vector
     assert tuple(i for i, value in enumerate(encoded) if value) == JOINT_SLOT_INDICES
+
+
+@pytest.mark.parametrize("can_fd", [False, True])
+def test_realhand_o30_runtime_types_are_available_in_base_install(can_fd):
+    hand = O30("right", can_fd=can_fd, transport=object())
+    assert len(hand.joint_names) == 20
+    assert PollingPlan(angles_hz=30).angles_hz == 30
 
 
 def test_unverified_firmware_cannot_clear_fault_register():
